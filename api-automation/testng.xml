@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-current.dtd">
+<suite name="API Automation Test Suite" parallel="false">
+    <listeners>
+        <listener class-name="utilities.AllureTestListener"/>
+    </listeners>
+
+    <!-- F5 API Tests -->
+    <test name="Filter API Tests">
+        <classes>
+            <class name="F5_APIs.FilterAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Pull0 Tests">
+        <classes>
+            <class name="F5_APIs.F5Pull0API"/>
+        </classes>
+    </test>
+    <test name="F5 PrePull1 Tests">
+        <classes>
+            <class name="F5_APIs.F5PrePull1API"/>
+        </classes>
+    </test>
+    <test name="F5 Run Pull Tests">
+        <classes>
+            <class name="F5_APIs.F5RunPullAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Core Bundle Tests">
+        <classes>
+            <class name="F5_APIs.F5CoreBundleAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Run Modules Tests">
+        <classes>
+            <class name="F5_APIs.F5RunModulesAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Provenance Tests">
+        <classes>
+            <class name="F5_APIs.F5ProvenanceAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Ladders Tests">
+        <classes>
+            <class name="F5_APIs.F5ResolveLaddersAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Store Tests">
+        <classes>
+            <class name="F5_APIs.F5ResolveStoreAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Product Tests">
+        <classes>
+            <class name="F5_APIs.F5ResolveProductAPI"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Product Filter Ladder Tests">
+        <classes>
+            <class name="F5_APIs.F5ResolveProductFilterLadderAPI"/>
+        </classes>
+    </test>
+
+    <!-- F2 API Tests -->
+    <test name="F2 Resolve Payload Tests">
+        <classes>
+            <class name="F2_APIs.F2ResolvePayloadAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Resolve Ladders Tests">
+        <classes>
+            <class name="F2_APIs.F2ResolveLaddersAPI"/>
+        </classes>
+    </test>
+    <test name="F2 List Departments Tests">
+        <classes>
+            <class name="F2_APIs.F2ListDepartmentsAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Resolve Department Tests">
+        <classes>
+            <class name="F2_APIs.F2ResolveDepartmentAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Resolve Geography Tests">
+        <classes>
+            <class name="F2_APIs.F2ResolveGeographyAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Resolve Search Event Tests">
+        <classes>
+            <class name="F2_APIs.F2ResolveSearchEventAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Resolve Week Tests">
+        <classes>
+            <class name="F2_APIs.F2ResolveWeekAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Intake Tests">
+        <classes>
+            <class name="F2_APIs.F2IntakeAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Scope Run Tests">
+        <classes>
+            <class name="F2_APIs.F2ScopeRunAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Gate A Preview Tests">
+        <classes>
+            <class name="F2_APIs.F2GateAPreviewAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Gate A Confirm Tests">
+        <classes>
+            <class name="F2_APIs.F2GateAConfirmAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Scope Step Tests">
+        <classes>
+            <class name="F2_APIs.F2ScopeStepAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Measurement Tests">
+        <classes>
+            <class name="F2_APIs.F2MeasurementAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Core Bundle Tests">
+        <classes>
+            <class name="F2_APIs.F2CoreBundleAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Run Modules Tests">
+        <classes>
+            <class name="F2_APIs.F2RunModulesAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Gate B Preview Tests">
+        <classes>
+            <class name="F2_APIs.F2GateBPreviewAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Gate C Validate Tests">
+        <classes>
+            <class name="F2_APIs.F2GateCValidateAPI"/>
+        </classes>
+    </test>
+    <test name="F2 Assemble Output Tests">
+        <classes>
+            <class name="F2_APIs.F2AssembleOutputAPI"/>
+        </classes>
+    </test>
+
+    <!-- Copilot API Tests -->
+    <test name="Copilot Get CIG Details Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetCigDetailsAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Mechanics Details Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetMechanicsDetailsAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Mechanics With HHD Details Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetMechanicsWithHhdDetailsAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Foundation Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetFoundationAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Category Financial Summary Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetCategoryFinancialSummaryAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Base Velocity Shelf Price Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetBaseVelocityShelfPriceAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Pre Post Pantry Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetPrePostPantryAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Promo Cadence Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetPromoCadenceAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Cross Division YoY Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetCrossDivisionYoyAPI"/>
+        </classes>
+    </test>
+    <test name="Copilot Get Velocity Recovery Tests">
+        <classes>
+            <class name="Copilot_APIs.CopilotGetVelocityRecoveryAPI"/>
+        </classes>
+    </test>
+
+    <!-- CIGs API Tests (New Flat Structure) -->
+    <test name="CIGs Bar Chart Tests">
+        <classes>
+            <class name="com.api.cigs.CigBarChartTest"/>
+        </classes>
+    </test>
+    <test name="CIGs Line Chart Tests">
+        <classes>
+            <class name="com.api.cigs.CigLineChartTest"/>
+        </classes>
+    </test>
+    <test name="CIGs Promo Table Details Tests">
+        <classes>
+            <class name="com.api.cigs.CigPromoTableDetailsTest"/>
+        </classes>
+    </test>
+    <test name="CIGs Tactic Wise Details Tests">
+        <classes>
+            <class name="com.api.cigs.CigTacticWiseDetailsTest"/>
+        </classes>
+    </test>
+    <test name="CIGs Tactic Wise With HHD Tests">
+        <classes>
+            <class name="com.api.cigs.CigTacticWiseWithHhdTest"/>
+        </classes>
+    </test>
+    <test name="CIGs Top Cards KPI Tests">
+        <classes>
+            <class name="com.api.cigs.CigTopCardsKpiTest"/>
+        </classes>
+    </test>
+    <test name="CIGs Variance Data Tests">
+        <classes>
+            <class name="com.api.cigs.CigVarianceDataTest"/>
+        </classes>
+    </test>
+
+    <!-- Copilot API Tests (New Flat Structure) -->
+    <test name="Copilot Base Velocity Shelf Price Tests (New)">
+        <classes>
+            <class name="com.api.copilot.BaseVelocityShelfPriceTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Category Financial Summary Tests (New)">
+        <classes>
+            <class name="com.api.copilot.CategoryFinancialSummaryTest"/>
+        </classes>
+    </test>
+    <test name="Copilot CIG Details Tests (New)">
+        <classes>
+            <class name="com.api.copilot.CopilotCigDetailsTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Cross Division YoY Tests (New)">
+        <classes>
+            <class name="com.api.copilot.CrossDivisionYoyTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Foundation Tests (New)">
+        <classes>
+            <class name="com.api.copilot.FoundationTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Mechanics Details Tests (New)">
+        <classes>
+            <class name="com.api.copilot.MechanicsDetailsTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Mechanics With HHD Details Tests (New)">
+        <classes>
+            <class name="com.api.copilot.MechanicsWithHhdDetailsTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Pre Post Pantry Tests (New)">
+        <classes>
+            <class name="com.api.copilot.PrePostPantryTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Promo Cadence Tests (New)">
+        <classes>
+            <class name="com.api.copilot.PromoCadenceTest"/>
+        </classes>
+    </test>
+    <test name="Copilot Velocity Recovery Tests (New)">
+        <classes>
+            <class name="com.api.copilot.VelocityRecoveryTest"/>
+        </classes>
+    </test>
+
+    <!-- F2 API Tests (New Flat Structure) -->
+    <test name="F2 Assemble Output Tests (New)">
+        <classes>
+            <class name="com.api.f2.AssembleOutputTest"/>
+        </classes>
+    </test>
+    <test name="F2 Gate A Confirm Tests (New)">
+        <classes>
+            <class name="com.api.f2.GateAConfirmTest"/>
+        </classes>
+    </test>
+    <test name="F2 Gate A Preview Tests (New)">
+        <classes>
+            <class name="com.api.f2.GateAPreviewTest"/>
+        </classes>
+    </test>
+    <test name="F2 Gate B Preview Tests (New)">
+        <classes>
+            <class name="com.api.f2.GateBPreviewTest"/>
+        </classes>
+    </test>
+    <test name="F2 Gate C Validate Tests (New)">
+        <classes>
+            <class name="com.api.f2.GateCValidateTest"/>
+        </classes>
+    </test>
+    <test name="F2 Intake Tests (New)">
+        <classes>
+            <class name="com.api.f2.IntakeTest"/>
+        </classes>
+    </test>
+    <test name="F2 Measurement Tests (New)">
+        <classes>
+            <class name="com.api.f2.MeasurementTest"/>
+        </classes>
+    </test>
+    <test name="F2 Run Modules Tests (New)">
+        <classes>
+            <class name="com.api.f2.RunModulesTest"/>
+        </classes>
+    </test>
+    <test name="F2 Scope Step Tests (New)">
+        <classes>
+            <class name="com.api.f2.ScopeStepTest"/>
+        </classes>
+    </test>
+
+    <!-- F5 API Tests (New Flat Structure) -->
+    <test name="F5 Core Bundle Tests (New)">
+        <classes>
+            <class name="com.api.f5.CoreBundleTest"/>
+        </classes>
+    </test>
+    <test name="F5 Provenance Tests (New)">
+        <classes>
+            <class name="com.api.f5.ProvenanceTest"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Ladders Tests (New)">
+        <classes>
+            <class name="com.api.f5.ResolveLaddersTest"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Product Tests (New)">
+        <classes>
+            <class name="com.api.f5.ResolveProductTest"/>
+        </classes>
+    </test>
+    <test name="F5 Resolve Store Tests (New)">
+        <classes>
+            <class name="com.api.f5.ResolveStoreTest"/>
+        </classes>
+    </test>
+    <test name="F5 Run Modules Tests (New)">
+        <classes>
+            <class name="com.api.f5.RunModulesTest"/>
+        </classes>
+    </test>
+    <test name="F5 Run Pull Tests (New)">
+        <classes>
+            <class name="com.api.f5.RunPullTest"/>
+        </classes>
+    </test>
+
+    <!-- Metric API Tests (New Flat Structure) -->
+    <test name="Metric Active Promotions List Tests">
+        <classes>
+            <class name="com.api.metric.ActivePromotionsListTest"/>
+        </classes>
+    </test>
+    <test name="Metric Get Top Cards KPI Tests">
+        <classes>
+            <class name="com.api.metric.MetricGetTopCardsKpiTest"/>
+        </classes>
+    </test>
+    <test name="Metric Top Cards KPI Tests">
+        <classes>
+            <class name="com.api.metric.MetricTopCardsKpiTest"/>
+        </classes>
+    </test>
+    <test name="Metric Top Cards KPI Tests (Alt)">
+        <classes>
+            <class name="com.api.metric.TopCardsKpiTest"/>
+        </classes>
+    </test>
+    <test name="Metric Weekly Performance Chart Tests">
+        <classes>
+            <class name="com.api.metric.WeeklyPerformanceChartTest"/>
+        </classes>
+    </test>
+
+    <!-- National Wise CIGs API Tests (New Flat Structure) -->
+    <test name="National Wise CIGs Tabular Details Tests">
+        <classes>
+            <class name="com.api.nationalwisecigs.NationalWiseCigsTabularDetailsTest"/>
+        </classes>
+    </test>
+    <test name="National Wise CIGs Top 10 Per Division Tests">
+        <classes>
+            <class name="com.api.nationalwisecigs.Top10CigsPerDivisionTest"/>
+        </classes>
+    </test>
+
+    <!-- Promo API Tests (New Flat Structure) -->
+    <test name="Promo Get Top Card Tests">
+        <classes>
+            <class name="com.api.promo.PromoGetTopCardTest"/>
+        </classes>
+    </test>
+    <test name="Promo Segment Breakdown Tests">
+        <classes>
+            <class name="com.api.promo.PromoSegmentBreakdownTest"/>
+        </classes>
+    </test>
+    <test name="Promo Store Cluster Details Tests">
+        <classes>
+            <class name="com.api.promo.PromoStoreClusterDetailsTest"/>
+        </classes>
+    </test>
+    <test name="Promo Top Card Tests">
+        <classes>
+            <class name="com.api.promo.PromoTopCardTest"/>
+        </classes>
+    </test>
+    <test name="Promo Weekly Performance Chart Tests">
+        <classes>
+            <class name="com.api.promo.PromoWeeklyPerformanceChartTest"/>
+        </classes>
+    </test>
+
+    <!-- QSManager API Tests (New Flat Structure) -->
+    <test name="QSManager Add Tests">
+        <classes>
+            <class name="com.api.qsmanager.QSManagerAddTest"/>
+        </classes>
+    </test>
+    <test name="QSManager Delete Tests">
+        <classes>
+            <class name="com.api.qsmanager.QSManagerDeleteTest"/>
+        </classes>
+    </test>
+    <test name="QSManager Get Tests">
+        <classes>
+            <class name="com.api.qsmanager.QSManagerGetTest"/>
+        </classes>
+    </test>
+    <test name="QSManager Update Tests">
+        <classes>
+            <class name="com.api.qsmanager.QSManagerUpdateTest"/>
+        </classes>
+    </test>
+</suite>

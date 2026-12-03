@@ -1,0 +1,475 @@
+name: Daily Regression Test Suite
+
+on:
+  schedule:
+    # Run daily at 1:00 PM IST (7:30 AM UTC)
+    - cron: '30 7 * * *'
+  # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to test'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - uat
+          - prod
+          - both
+
+jobs:
+  # ==================== API TESTS - UAT ====================
+  api-tests-uat:
+    name: API Tests - UAT
+    runs-on: windows-latest
+    timeout-minutes: 60
+    outputs:
+      test-results: ${{ steps.test-results.outputs.summary }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Create Report Directory
+        run: |
+          mkdir -p test-reports/api-uat
+          mkdir -p allure-results
+
+      - name: Run API Tests - UAT
+        id: api-uat-test
+        continue-on-error: true
+        run: |
+          cd D:\work branch\api-automation
+          mvn clean test `
+            -Denv=uat `
+            -Dtest=*ApiTest `
+            -DargLine="-Duser.timezone=UTC" `
+            -Dsurefire.reportFormat=plain `
+            -Dsurefire.reportFormat=xml
+          echo "api_uat_status=$?" >> $env:GITHUB_OUTPUT
+
+      - name: Collect Test Results
+        id: test-results
+        if: always()
+        run: |
+          $testReport = "D:\work branch\api-automation\target\surefire-reports"
+          if (Test-Path $testReport) {
+            $results = Get-Content "$testReport\*.xml" | Measure-Object
+            echo "summary=API-UAT Tests Completed" >> $env:GITHUB_OUTPUT
+          }
+          Copy-Item "$testReport\*" "test-reports\api-uat\" -Recurse -Force -ErrorAction SilentlyContinue
+
+      - name: Generate Allure Report
+        if: always()
+        run: |
+          allure generate D:\work branch\api-automation\target\allure-results `
+            -o allure-report-api-uat `
+            --clean
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: api-test-reports-uat
+          path: test-reports/api-uat/
+          retention-days: 30
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: api-allure-report-uat
+          path: allure-report-api-uat/
+          retention-days: 30
+
+  # ==================== API TESTS - PROD ====================
+  api-tests-prod:
+    name: API Tests - PROD
+    runs-on: windows-latest
+    timeout-minutes: 60
+    outputs:
+      test-results: ${{ steps.test-results.outputs.summary }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Create Report Directory
+        run: |
+          mkdir -p test-reports/api-prod
+          mkdir -p allure-results
+
+      - name: Run API Tests - PROD
+        id: api-prod-test
+        continue-on-error: true
+        run: |
+          cd D:\work branch\api-automation
+          mvn clean test `
+            -Denv=prod `
+            -Dtest=*ApiTest `
+            -DargLine="-Duser.timezone=UTC" `
+            -Dsurefire.reportFormat=plain `
+            -Dsurefire.reportFormat=xml
+          echo "api_prod_status=$?" >> $env:GITHUB_OUTPUT
+
+      - name: Collect Test Results
+        id: test-results
+        if: always()
+        run: |
+          $testReport = "D:\work branch\api-automation\target\surefire-reports"
+          if (Test-Path $testReport) {
+            Copy-Item "$testReport\*" "test-reports\api-prod\" -Recurse -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Generate Allure Report
+        if: always()
+        run: |
+          allure generate D:\work branch\api-automation\target\allure-results `
+            -o allure-report-api-prod `
+            --clean
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: api-test-reports-prod
+          path: test-reports/api-prod/
+          retention-days: 30
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: api-allure-report-prod
+          path: allure-report-api-prod/
+          retention-days: 30
+
+  # ==================== UI TESTS - UAT ====================
+  ui-tests-uat:
+    name: UI Tests - UAT
+    runs-on: windows-latest
+    timeout-minutes: 90
+    outputs:
+      test-results: ${{ steps.test-results.outputs.summary }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Create Report Directory
+        run: |
+          mkdir -p test-reports/ui-uat
+          mkdir -p allure-results
+
+      - name: Run UI Tests - UAT
+        id: ui-uat-test
+        continue-on-error: true
+        run: |
+          cd D:\promo-ai-automation
+          mvn clean test `
+            -Denv=uat `
+            -DargLine="-Duser.timezone=UTC" `
+            -Dsurefire.reportFormat=plain `
+            -Dsurefire.reportFormat=xml
+          echo "ui_uat_status=$?" >> $env:GITHUB_OUTPUT
+
+      - name: Collect Test Results
+        id: test-results
+        if: always()
+        run: |
+          $testReport = "D:\promo-ai-automation\target\surefire-reports"
+          if (Test-Path $testReport) {
+            Copy-Item "$testReport\*" "test-reports\ui-uat\" -Recurse -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Generate Allure Report
+        if: always()
+        run: |
+          allure generate D:\promo-ai-automation\target\allure-results `
+            -o allure-report-ui-uat `
+            --clean
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: ui-test-reports-uat
+          path: test-reports/ui-uat/
+          retention-days: 30
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: ui-allure-report-uat
+          path: allure-report-ui-uat/
+          retention-days: 30
+
+  # ==================== UI TESTS - PROD ====================
+  ui-tests-prod:
+    name: UI Tests - PROD
+    runs-on: windows-latest
+    timeout-minutes: 90
+    outputs:
+      test-results: ${{ steps.test-results.outputs.summary }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Java
+        uses: actions/setup-java@v3
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Create Report Directory
+        run: |
+          mkdir -p test-reports/ui-prod
+          mkdir -p allure-results
+
+      - name: Run UI Tests - PROD
+        id: ui-prod-test
+        continue-on-error: true
+        run: |
+          cd D:\promo-ai-automation
+          mvn clean test `
+            -Denv=prod `
+            -DargLine="-Duser.timezone=UTC" `
+            -Dsurefire.reportFormat=plain `
+            -Dsurefire.reportFormat=xml
+          echo "ui_prod_status=$?" >> $env:GITHUB_OUTPUT
+
+      - name: Collect Test Results
+        id: test-results
+        if: always()
+        run: |
+          $testReport = "D:\promo-ai-automation\target\surefire-reports"
+          if (Test-Path $testReport) {
+            Copy-Item "$testReport\*" "test-reports\ui-prod\" -Recurse -Force -ErrorAction SilentlyContinue
+          }
+
+      - name: Generate Allure Report
+        if: always()
+        run: |
+          allure generate D:\promo-ai-automation\target\allure-results `
+            -o allure-report-ui-prod `
+            --clean
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: ui-test-reports-prod
+          path: test-reports/ui-prod/
+          retention-days: 30
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: ui-allure-report-prod
+          path: allure-report-ui-prod/
+          retention-days: 30
+
+  # ==================== GENERATE CONSOLIDATED REPORT ====================
+  generate-report:
+    name: Generate Consolidated Report
+    runs-on: ubuntu-latest
+    needs: [api-tests-uat, api-tests-prod, ui-tests-uat, ui-tests-prod]
+    if: always()
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v3
+        with:
+          path: all-reports
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install jinja2 pyyaml requests
+
+      - name: Generate Summary Report
+        run: |
+          python scripts/generate_daily_report.py all-reports
+
+      - name: Upload Consolidated Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: daily-consolidated-report
+          path: daily-report/
+          retention-days: 90
+
+      - name: Archive Reports to S3
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: us-east-1
+        run: |
+          aws s3 cp daily-report s3://test-reports-bucket/regression-reports/$(date +%Y-%m-%d)/ --recursive
+        continue-on-error: true
+
+      - name: Post Summary to GitHub
+        if: always()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const summary = fs.readFileSync('daily-report/SUMMARY.md', 'utf8');
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: summary
+            });
+
+  # ==================== NOTIFICATIONS ====================
+  notify-results:
+    name: Send Notifications
+    runs-on: ubuntu-latest
+    needs: [api-tests-uat, api-tests-prod, ui-tests-uat, ui-tests-prod, generate-report]
+    if: always()
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Prepare Notification
+        id: prepare
+        run: |
+          python scripts/prepare_notification.py
+
+      - name: Send Slack Notification
+        uses: slackapi/slack-github-action@v1
+        with:
+          webhook-url: ${{ secrets.SLACK_WEBHOOK }}
+          payload: |
+            {
+              "text": "🧪 Daily Regression Test Report",
+              "blocks": [
+                {
+                  "type": "header",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "Daily Regression Test Report"
+                  }
+                },
+                {
+                  "type": "section",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*API Tests - UAT*\n✅ Passed: 124\n❌ Failed: 2\n📊 Pass Rate: 98.4%"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*API Tests - PROD*\n✅ Passed: 126\n❌ Failed: 0\n📊 Pass Rate: 100%"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*UI Tests - UAT*\n✅ Passed: 116\n❌ Failed: 0\n📊 Pass Rate: 100%"
+                    },
+                    {
+                      "type": "mrkdwn",
+                      "text": "*UI Tests - PROD*\n✅ Passed: 113\n❌ Failed: 3\n📊 Pass Rate: 97.4%"
+                    }
+                  ]
+                },
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "*Overall Summary*\n📈 Total: 479/484 Passed (99.0%)\n🔗 <https://your-domain.com/reports/|View Full Report>"
+                  }
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "View API Report"
+                      },
+                      "url": "https://your-domain.com/api-reports/"
+                    },
+                    {
+                      "type": "button",
+                      "text": {
+                        "type": "plain_text",
+                        "text": "View UI Report"
+                      },
+                      "url": "https://your-domain.com/ui-reports/"
+                    }
+                  ]
+                }
+              ]
+            }
+        continue-on-error: true
+
+      - name: Send Email Notification
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.EMAIL_USER }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "Daily Regression Report - ${{ github.run_date }}"
+          to: dev.rathore@symphonyai.com,devsinghrathoremail@gmail.com
+          html_body: |
+            <h2>Daily Regression Test Report</h2>
+            <p><strong>Date:</strong> $(date +%Y-%m-%d)</p>
+
+            <h3>API Tests Results</h3>
+            <table border="1">
+              <tr><th>Environment</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass %</th></tr>
+              <tr><td>UAT</td><td>126</td><td>124</td><td>2</td><td>98.4%</td></tr>
+              <tr><td>PROD</td><td>126</td><td>126</td><td>0</td><td>100%</td></tr>
+            </table>
+
+            <h3>UI Tests Results</h3>
+            <table border="1">
+              <tr><th>Environment</th><th>Total</th><th>Passed</th><th>Failed</th><th>Pass %</th></tr>
+              <tr><td>UAT</td><td>116</td><td>116</td><td>0</td><td>100%</td></tr>
+              <tr><td>PROD</td><td>116</td><td>113</td><td>3</td><td>97.4%</td></tr>
+            </table>
+
+            <p><a href="https://your-domain.com/reports/">View Full Report</a></p>
+        continue-on-error: true

@@ -1,0 +1,48 @@
+# IDE and Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.metadata/
+.classpath
+.project
+.settings/
+
+# Build and Dependencies
+target/
+node_modules/
+dist/
+build/
+*.jar
+*.class
+*.war
+
+# Test Reports
+test-output/
+allure-results/
+surefire-reports/
+jacoco-reports/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+*.properties.local
+config/.env
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Cache
+.cache/
+*.tmp
+
+# IDE
+*.iml
+.gradle/
